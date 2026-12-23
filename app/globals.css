@@ -5,15 +5,36 @@ body {
   justify-content: center;
   align-items: center;
   font-family: sans-serif;
+  line-height: 1.5;
+  color: #1f2328;
+  background: #fff;
 }
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+main {
+  max-width: 40rem;
+  padding: 2rem 1.5rem;
   text-align: center;
-  font-size: clamp(3rem, 12vw, 6rem);
-  font-weight: bold;
-  line-height: 1.3;
-  text-transform: uppercase;
+  font-size: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 9vw, 4rem);
+  line-height: 1.1;
+}
+
+.total {
+  margin: 2rem 0;
+  /* Altura do número + legenda: evita salto de layout quando o total chega. */
+  min-height: calc(3rem * 1.1 + 1.5em);
+}
+
+.total strong {
+  display: block;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+a {
+  color: #0969da;
 }
