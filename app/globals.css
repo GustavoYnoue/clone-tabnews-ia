@@ -1,3 +1,7 @@
+html {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -6,8 +10,8 @@ body {
   align-items: center;
   font-family: sans-serif;
   line-height: 1.5;
-  color: #1f2328;
-  background: #fff;
+  color: #e6edf3;
+  background: #0d1117;
 }
 
 main {
@@ -35,6 +39,21 @@ h1 {
   line-height: 1.1;
 }
 
-a {
-  color: #0969da;
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  color: #fff;
+  background: #0969da;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #1f6feb;
+}
+
+.button:focus-visible {
+  outline: 3px solid #58a6ff;
+  outline-offset: 3px;
 }

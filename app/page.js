@@ -53,7 +53,9 @@ export default function Home() {
       <Suspense fallback={<p className="total">Carregando total…</p>}>
         <TotalContents />
       </Suspense>
-      <a href="https://www.tabnews.com.br">Visitar o TabNews oficial</a>
+      <a className="button" href="https://www.tabnews.com.br">
+        Visitar o TabNews oficial
+      </a>
     </main>
   );
 }
