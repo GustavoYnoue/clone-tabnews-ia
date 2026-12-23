@@ -1,9 +1,7 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState } from "react";
-
-// Decorativo: fica fora do bundle inicial e só é baixado se for exibido.
-const ReactConfetti = lazy(() => import("react-confetti"));
+import { useEffect, useState } from "react";
+import ReactConfetti from "react-confetti";
 
 export default function Confetti() {
   const [size, setSize] = useState(null);
@@ -24,17 +22,15 @@ export default function Confetti() {
   if (!size || finished) return null;
 
   return (
-    <Suspense fallback={null}>
-      <ReactConfetti
-        width={size.width}
-        height={size.height}
-        numberOfPieces={400}
-        recycle={false}
-        // Ao terminar, libera o canvas de tela cheia e o listener de resize.
-        onConfettiComplete={() => setFinished(true)}
-        style={{ position: "fixed" }}
-        aria-hidden="true"
-      />
-    </Suspense>
+    <ReactConfetti
+      width={size.width}
+      height={size.height}
+      numberOfPieces={400}
+      recycle={false}
+      // Ao terminar, libera o canvas de tela cheia e o listener de resize.
+      onConfettiComplete={() => setFinished(true)}
+      style={{ position: "fixed" }}
+      aria-hidden="true"
+    />
   );
 }
