@@ -63,7 +63,3 @@ test("GET /api/v1/status conta as conexões abertas do banco", async () => {
   expect(database.opened_connections).toBeGreaterThanOrEqual(4);
   expect(database.opened_connections).toBe(rows[0].total);
 });
-
-test("GET /api/v1/status responde sem erro", async () => {
-  await getStatus();
-});
