@@ -8,14 +8,21 @@ Clone do [TabNews](https://tabnews.com.br), site de conteúdo para quem trabalha
 - React
 - JavaScript (sem TypeScript)
 - npm
+- PostgreSQL 19.0 (local, via Docker)
 
 ## Comandos
 
 - `npm install`: instala as dependências
+- `docker compose up -d --wait`: sobe o banco local (credenciais em `.env.development`)
+- `docker compose down`: desliga o banco, mantendo os dados
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
-- `npm test`: faz o build, sobe o servidor, roda os testes com o Vitest e desliga o servidor
+- `npm test`: sobe o banco, faz o build, sobe o servidor, roda os testes com o Vitest e desliga o servidor (o banco continua ligado)
 - `npm run lint`: verifica o código com o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
+
+## Testes
+
+- Toda rota precisa de um teste E2E, que faz requisições HTTP ao servidor de verdade e usa o banco de verdade, sem mocks. Os testes ficam em `tests/`, no mesmo caminho da rota (`app/api/v1/status/route.js` → `tests/api/v1/status.test.js`).
