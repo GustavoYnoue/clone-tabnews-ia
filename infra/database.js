@@ -1,11 +1,22 @@
 import { Pool } from "pg";
 
+function getConnectionConfig() {
+  // Um `sslmode` na própria URL tem prioridade sobre o `ssl` daqui.
+  if (process.env.DATABASE_URL) {
+    return { connectionString: process.env.DATABASE_URL, ssl: true };
+  }
+
+  return {
+    host: process.env.POSTGRES_HOST,
+    port: process.env.POSTGRES_PORT,
+    user: process.env.POSTGRES_USER,
+    database: process.env.POSTGRES_DB,
+    password: process.env.POSTGRES_PASSWORD,
+  };
+}
+
 const pool = new Pool({
-  host: process.env.POSTGRES_HOST,
-  port: process.env.POSTGRES_PORT,
-  user: process.env.POSTGRES_USER,
-  database: process.env.POSTGRES_DB,
-  password: process.env.POSTGRES_PASSWORD,
+  ...getConnectionConfig(),
   connectionTimeoutMillis: 5000,
 });
 
