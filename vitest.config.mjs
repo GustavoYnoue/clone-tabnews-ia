@@ -9,5 +9,7 @@ export default defineConfig({
     include: ["tests/**/*.test.js"],
     globalSetup: "./tests/server.mjs",
     testTimeout: 15_000,
+    // Reprova o teste que termina sem executar nenhum expect.
+    expect: { requireAssertions: true },
   },
 });
