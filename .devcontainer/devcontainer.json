@@ -1,0 +1,5 @@
+{
+  "name": "clone-tabnews-ia",
+  "image": "mcr.microsoft.com/devcontainers/universal:latest",
+  "postCreateCommand": "bash -c '. \"$NVM_DIR/nvm.sh\" --no-use && nvm install --no-progress && nvm alias default \"$(cat .nvmrc)\"'"
+}
