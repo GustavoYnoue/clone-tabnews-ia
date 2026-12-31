@@ -4,7 +4,7 @@ Clone do [TabNews](https://tabnews.com.br), site de conteúdo para quem trabalha
 
 ## Stack
 
-- Node.js 26 (fixado em `engines` no `package.json`, usado pelo CI, e no `.nvmrc`)
+- Node.js 26 (fixado em `engines` no `package.json`, usado pelo CI, e no `.nvmrc`, que o `.devcontainer` define como padrão do nvm ao criar o Codespace)
 - Next.js (App Router)
 - React
 - JavaScript (sem TypeScript)
