@@ -4,6 +4,7 @@ Clone do [TabNews](https://tabnews.com.br), site de conteúdo para quem trabalha
 
 ## Stack
 
+- Node.js 26 (fixado em `engines` no `package.json`, usado pelo CI, e no `.nvmrc`)
 - Next.js (App Router)
 - React
 - JavaScript (sem TypeScript)
